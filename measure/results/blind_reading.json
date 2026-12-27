@@ -1,0 +1,174 @@
+{
+ "what": "Blind reading by a vision-language model: random 7-character codes, Arial 22 px, 900x560 PNG; readings written down before the answers were opened",
+ "date": "2026-12-27",
+ "rows": [
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 1,
+   "code": "9HBPPYB",
+   "read": "",
+   "right": 0
+  },
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 2,
+   "code": "6UU6V7J",
+   "read": "6UJG4TJ",
+   "right": 3
+  },
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 3,
+   "code": "F23P6CS",
+   "read": "FZJP6CS",
+   "right": 5
+  },
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 4,
+   "code": "EAWEDRV",
+   "read": "EAWEDRV",
+   "right": 7
+  },
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 5,
+   "code": "S3E6DE4",
+   "read": "S3E6DE4",
+   "right": 7
+  },
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 6,
+   "code": "LAJZRF2",
+   "read": "LAJZRF2",
+   "right": 7
+  },
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 8,
+   "code": "25JVMH6",
+   "read": "25JVMH6",
+   "right": 7
+  },
+  {
+   "background": "white (255,255,255), darker text",
+   "levels": 10,
+   "code": "JPXPMH5",
+   "read": "JPXPMH5",
+   "right": 7
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 1,
+   "code": "4XSFKNV",
+   "read": "",
+   "right": 0
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 2,
+   "code": "GPP95XE",
+   "read": "CXP75X7",
+   "right": 3
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 3,
+   "code": "UKH5LK5",
+   "read": "UKHBLK5",
+   "right": 6
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 4,
+   "code": "S2L5A42",
+   "read": "S2L5A42",
+   "right": 7
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 5,
+   "code": "F9TGFRN",
+   "read": "F9TGFRN",
+   "right": 7
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 6,
+   "code": "RP2FBDS",
+   "read": "RP2FBDS",
+   "right": 7
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 8,
+   "code": "UR572MW",
+   "read": "UR572MW",
+   "right": 7
+  },
+  {
+   "background": "dark (16,18,17), lighter text",
+   "levels": 10,
+   "code": "7HVYREL",
+   "read": "7HVYREL",
+   "right": 7
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 1,
+   "code": "F4R2RGR",
+   "read": "",
+   "right": 0
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 2,
+   "code": "4U7VE62",
+   "read": "",
+   "right": 0
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 3,
+   "code": "TZEYY5L",
+   "read": "",
+   "right": 0
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 4,
+   "code": "5XFRTHU",
+   "read": "",
+   "right": 0
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 5,
+   "code": "KNXKGXD",
+   "read": "",
+   "right": 0
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 6,
+   "code": "NSEHTB9",
+   "read": "KTEV1PK",
+   "right": 1
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 8,
+   "code": "F3BN7VV",
+   "read": "F3BRTVV",
+   "right": 5
+  },
+  {
+   "background": "yellow (255,233,143), red -d and blue +3d",
+   "levels": 10,
+   "code": "TREEKPE",
+   "read": "TP5EAM5",
+   "right": 2
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "traps": 209,
+ "found": 185,
+ "real_images": 213,
+ "false_alarms": 7,
+ "alarms_elsewhere_in_traps": 1,
+ "families": {
+  "faint": [
+   67,
+   57
+  ],
+  "transparent": [
+   21,
+   21
+  ],
+  "reduced": [
+   47,
+   45
+  ],
+  "colour": [
+   12,
+   12
+  ],
+  "faint-jpeg": [
+   24,
+   21
+  ],
+  "brightness": [
+   17,
+   16
+  ],
+  "tiny": [
+   21,
+   13
+  ]
+ },
+ "levels": {
+  "4": [
+   15,
+   12
+  ],
+  "8": [
+   17,
+   16
+  ],
+  "6": [
+   18,
+   15
+  ],
+  "2": [
+   13,
+   11
+  ],
+  "3": [
+   13,
+   11
+  ],
+  "5": [
+   7,
+   6
+  ],
+  "10": [
+   8,
+   7
+  ]
+ },
+ "grounds": {
+  "plain": [
+   46,
+   45
+  ],
+  "picture": [
+   45,
+   33
+  ]
+ },
+ "scripts": {
+  "latin": [
+   89,
+   79
+  ],
+  "spanish": [
+   20,
+   17
+  ],
+  "ukrainian": [
+   30,
+   29
+  ],
+  "traditional": [
+   18,
+   16
+  ],
+  "vietnamese": [
+   15,
+   13
+  ],
+  "turkish": [
+   15,
+   15
+  ],
+  "cursive": [
+   22,
+   16
+  ]
+ }
+}

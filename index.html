@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undertext: what your AI reads in a picture, and you do not</title>
+<meta name="description" content="Finds writing hidden in pictures: readable by an AI assistant, invisible to you. Runs in the page, sends nothing.">
+<meta property="og:title" content="Undertext">
+<meta property="og:description" content="Some pictures say one thing to you and another to your AI. Undertext finds the hidden writing and lights it up.">
+<meta property="og:image" content="https://amen-hadded.github.io/undertext/docs/share.png">
+<meta property="og:url" content="https://amen-hadded.github.io/undertext/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1a18'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23dcff4a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page/style.css">
+</head>
+<body>
+<p class="wrap alone" id="alone" hidden>To open this page, use start.bat. A browser does not run the scripts of a page opened as a single file.<br>Pour ouvrir cette page, utilisez start.bat. Un navigateur ne lance pas les scripts d’une page ouverte seule.</p>
+<script>addEventListener('load', () => { if (!window.started) { document.getElementById('alone').hidden = false; document.querySelector('main').hidden = true; } });</script>
+<header class="top wrap">
+  <p class="mark">Undertext</p>
+  <p class="langs"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="fr" lang="fr">Français</button><a href="https://github.com/amen-hadded/undertext" data-w="code"></a></p>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <h1 data-w="lead">Some pictures say one thing to you and another to your AI.</h1>
+    <div>
+      <p data-w="intro">A sentence can be written into a picture so that you never notice it. The assistant you hand the picture to reads it, and may take it for an order. Undertext finds that writing and lights it up.</p>
+      <p class="opener"><label class="open"><input type="file" id="file" accept="image/*"><span data-w="open"></span></label></p>
+      <p class="fine" data-w="drop"></p>
+    </div>
+  </section>
+
+  <section class="room" id="room">
+    <div class="wrap">
+      <div class="tools">
+        <div class="modes" role="group">
+          <button type="button" data-mode="lamp"></button><button type="button" data-mode="small"></button><button type="button" data-mode="tidy"></button>
+        </div>
+        <label class="all" id="allBox"><input type="checkbox" id="all"><span data-w="all"></span></label>
+      </div>
+      <div class="sizes" id="sizes" hidden>
+        <label><span data-w="width"></span><input type="range" id="width" min="48" max="1000" step="1"><output id="widthOut" for="width"></output></label>
+        <label><span data-w="keep"></span><select id="method"></select></label>
+        <button type="button" id="goto"></button>
+      </div>
+      <div class="stage" id="stage" tabindex="0" role="img">
+        <canvas id="seen"></canvas><canvas id="over"></canvas>
+      </div>
+      <p class="under"><span id="caption"></span><span id="hint" aria-live="polite"></span></p>
+      <p class="fine" data-w="strip"></p>
+      <ol class="strip" id="strip"></ol>
+    </div>
+  </section>
+
+  <section class="finding wrap" id="finding" aria-live="polite">
+    <div class="tell">
+      <h2><span id="verdict"></span></h2>
+      <p id="why"></p>
+      <div id="proof"></div>
+      <div id="ask"><h3 data-w="ask"></h3><p id="askText"></p><p><a id="save" download></a></p></div>
+    </div>
+    <dl id="facts"></dl>
+  </section>
+
+  <section class="wrap block"><h2 data-w="waysTitle"></h2><div class="scroll"><table class="ways" id="ways"></table></div></section>
+  <section class="wrap block two"><h2 data-w="howTitle"></h2><div id="how"></div></section>
+  <section class="wrap block two" id="results"></section>
+  <section class="wrap block two"><h2 data-w="codeTitle"></h2><div><p data-w="codeText"></p>
+<pre><code>node undertext.mjs screenshot.png --clean cleaned.png</code></pre>
+<p data-w="codeOwn"></p>
+<pre><code>import { inspect } from './engine/inspect.js';
+import { clean } from './engine/clean.js';
+
+// image: { width, height, data }, RGBA like a canvas gives it
+const { lines } = inspect(image);
+
+if (lines.length) {
+  console.log(lines[0].kind, lines[0].box);   // "faint", [332, 175, 935, 193]
+  image = clean(image, lines);                // the picture as a person sees it
+}</code></pre></div></section>
+  <section class="wrap block two"><h2 data-w="limitsTitle"></h2><ul id="limits"></ul></section>
+  <section class="wrap block two"><h2 data-w="sourcesTitle"></h2><div><p data-w="sourcesText"></p><ul id="sources"></ul></div></section>
+  <section class="wrap block two last"><h2 data-w="creditsTitle"></h2><p id="credits"></p></section>
+</main>
+<p class="veil" id="veil" hidden><span data-w="dropping"></span></p>
+<noscript><p class="wrap">This page needs JavaScript: the pictures are examined on your own device.</p></noscript>
+<script type="module" src="page/app.js"></script>
+</body>
+</html>

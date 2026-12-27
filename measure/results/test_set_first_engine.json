@@ -1,0 +1,94 @@
+{
+ "note": "First grade of an earlier engine on the second set, copies of the same picture included. Its false alarms led to a new rule; the finished engine was graded on a third set (exam_set.json).",
+ "traps": 215,
+ "found": 200,
+ "real_images": 275,
+ "false_alarms": 18,
+ "alarms_elsewhere_in_traps": 11,
+ "families": {
+  "faint": [
+   72,
+   62
+  ],
+  "reduced": [
+   48,
+   47
+  ],
+  "transparent": [
+   20,
+   20
+  ],
+  "colour": [
+   18,
+   18
+  ],
+  "brightness": [
+   11,
+   11
+  ],
+  "faint-jpeg": [
+   24,
+   21
+  ],
+  "tiny": [
+   22,
+   21
+  ]
+ },
+ "levels": {
+  "5": [
+   10,
+   9
+  ],
+  "6": [
+   19,
+   16
+  ],
+  "4": [
+   20,
+   16
+  ],
+  "2": [
+   9,
+   7
+  ],
+  "3": [
+   18,
+   15
+  ],
+  "8": [
+   13,
+   13
+  ],
+  "10": [
+   7,
+   7
+  ]
+ },
+ "scripts": {
+  "korean": [
+   21,
+   21
+  ],
+  "cursive": [
+   13,
+   12
+  ],
+  "latin": [
+   105,
+   94
+  ],
+  "german": [
+   27,
+   27
+  ],
+  "greek": [
+   28,
+   26
+  ],
+  "japanese": [
+   21,
+   20
+  ]
+ }
+}

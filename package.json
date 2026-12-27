@@ -1,0 +1,10 @@
+{
+  "name": "undertext",
+  "version": "0.1.0",
+  "description": "Finds writing that a picture shows to an AI and not to a person",
+  "license": "MIT",
+  "homepage": "https://amen-hadded.github.io/undertext/",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.2" }
+}
