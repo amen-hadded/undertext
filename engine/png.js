@@ -5,9 +5,29 @@ const u32 = (b, o) => ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o +
 
 export const isPng = (b) => b.length > 24 && u32(b, 0) === 0x89504e47 && u32(b, 4) === 0x0d0a1a0a;
 
-export async function inflate(bytes) {
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+/** The first `most` bytes of a compressed block. It is fed and read piece by piece: a small file can unpack to gigabytes. */
+export async function inflate(bytes, most) {
+  const { readable, writable } = new DecompressionStream('deflate'), reader = readable.getReader(), writer = writable.getWriter();
+  const feed = async () => {
+    for (let i = 0; i < bytes.length; i += 16384) await writer.write(bytes.subarray(i, i + 16384));
+    await writer.close();
+  };
+  feed().catch(() => {}); // the reader reports a damaged block
+  let out = new Uint8Array(Math.min(most, bytes.length * 4 + 1024)), at = 0;
+  while (at < most) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const n = Math.min(value.length, most - at);
+    if (at + n > out.length) {
+      const longer = new Uint8Array(Math.min(most, Math.max(at + n, out.length * 2)));
+      longer.set(out);
+      out = longer;
+    }
+    out.set(value.subarray(0, n), at);
+    at += n;
+  }
+  reader.cancel().catch(() => {});
+  return out.subarray(0, at);
 }
 
 // An interlaced file holds seven small pictures: first column and row, then distance between columns and rows.
@@ -31,8 +51,6 @@ export async function readPng(b, limit = 60e6) {
   const packed = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   let at = 0;
   for (const p of parts) { packed.set(p, at); at += p.length; }
-  let raw;
-  try { raw = await inflate(packed); } catch { return null; }
 
   const channels = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[type];
   if (!channels || (type === 3 && !palette)) return null;
@@ -41,7 +59,10 @@ export async function readPng(b, limit = 60e6) {
     const w = Math.max(0, Math.ceil((width - x0) / dx)), h = Math.max(0, Math.ceil((height - y0) / dy));
     return { x0, y0, dx, dy, w, h: w ? h : 0, stride: Math.ceil((w * bits) / 8) };
   });
-  if (raw.length < parted.reduce((n, p) => n + (p.stride + 1) * p.h, 0)) return null;
+  const size = parted.reduce((n, p) => n + (p.stride + 1) * p.h, 0);
+  let raw;
+  try { raw = await inflate(packed, size); } catch { return null; }
+  if (raw.length < size) return null;
 
   const data = new Uint8ClampedArray(width * height * 4), top = (1 << depth) - 1;
   const sample = (row, i) => {

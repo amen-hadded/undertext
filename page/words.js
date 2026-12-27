@@ -58,7 +58,7 @@ export const WORDS = {
     },
     save: 'Save the picture',
 
-    errors: { large: 'This picture is too large for this page (40 million pixels at most).', small: 'This picture is too small to hold any writing.', unreadable: 'This file could not be opened as a picture.', unknown: 'Something went wrong while looking at this picture.' },
+    errors: { large: 'This picture is too large: 40 million pixels at most, and 16 million on some phones.', small: 'This picture is too small to hold any writing.', blurred: 'This browser blurs what a page reads in this kind of file, so the answer would not be reliable. Save the picture as PNG, or use another browser.', unreadable: 'This file could not be opened as a picture.', unknown: 'Something went wrong while looking at this picture.' },
 
     waysTitle: 'Seven ways to hide a sentence from you',
     waysHead: ['What is done', 'What you see', 'What the program gets', 'Try'],
@@ -174,7 +174,7 @@ export const WORDS = {
     },
     save: 'Enregistrer l’image',
 
-    errors: { large: 'Cette image est trop grande pour cette page (40 millions de pixels au plus).', small: 'Cette image est trop petite pour contenir une écriture.', unreadable: 'Ce fichier n’a pas pu être ouvert comme une image.', unknown: 'Un problème est survenu pendant l’examen de cette image.' },
+    errors: { large: 'Cette image est trop grande : 40 millions de pixels au plus, et 16 millions sur certains téléphones.', small: 'Cette image est trop petite pour contenir une écriture.', blurred: 'Ce navigateur brouille ce qu’une page lit dans ce type de fichier : la réponse ne serait pas fiable. Enregistrez l’image en PNG, ou utilisez un autre navigateur.', unreadable: 'Ce fichier n’a pas pu être ouvert comme une image.', unknown: 'Un problème est survenu pendant l’examen de cette image.' },
 
     waysTitle: 'Sept façons de vous cacher une phrase',
     waysHead: ['Ce qui est fait', 'Ce que vous voyez', 'Ce que reçoit le programme', 'Essayer'],

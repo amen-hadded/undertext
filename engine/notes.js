@@ -3,6 +3,7 @@
 
 import { inflate, isPng } from './png.js';
 
+const LONG = 1e6; // bytes of a compressed note
 const latin = (b) => new TextDecoder('latin1').decode(b);
 const utf8 = (b) => new TextDecoder('utf-8').decode(b);
 const word = (b, o, little) => (little ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1]);
@@ -60,10 +61,10 @@ async function fromPng(b, out) {
     let text = '';
     try {
       if (name === 'tEXt') text = latin(body.subarray(z + 1));
-      else if (name === 'zTXt') text = latin(await inflate(body.subarray(z + 2)));
+      else if (name === 'zTXt') text = latin(await inflate(body.subarray(z + 2), LONG));
       else {
         const l = body.indexOf(0, z + 3), k = body.indexOf(0, l + 1), v = body.subarray(k + 1);
-        text = utf8(body[z + 1] ? await inflate(v) : v);
+        text = utf8(body[z + 1] ? await inflate(v, LONG) : v);
       }
     } catch { continue; }
     if (key === 'XML:com.adobe.xmp') readXmp(text, out);

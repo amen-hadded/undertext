@@ -6,6 +6,25 @@ import { isPng, readPng } from '../engine/png.js';
 import { readNotes } from '../engine/notes.js';
 
 const MOST = 40e6; // pixels
+const KNOWN = ['large', 'small', 'blurred', 'unreadable'];
+
+function measure({ width, height }) {
+  if (width * height > MOST) throw new Error('large');
+  if (width < 16 || height < 16) throw new Error('small');
+}
+
+/** A canvas can fail without a word: some phones leave a very large one empty, some private browsers blur what a page reads back. */
+function canvas(width, height) {
+  const c = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true }), ink = [40, 80, 122, 255];
+  c.fillStyle = '#28507a';
+  c.fillRect(width - 8, height - 8, 8, 8);
+  const { data } = c.getImageData(width - 8, height - 8, 8, 8);
+  let right = 0;
+  for (let i = 0; i < data.length; i += 4) right += ink.every((v, k) => Math.abs(data[i + k] - v) < 3);
+  if (right < 48) throw new Error(width * height > 16e6 ? 'large' : 'blurred');
+  c.clearRect(0, 0, width, height);
+  return c;
+}
 
 /** A 2D canvas forgets the colour of transparent pixels. WebGL gives it back as it was stored. */
 function underneath(bitmap) {
@@ -25,13 +44,18 @@ function underneath(bitmap) {
 /** PNG goes through our own reader. The browser opens the rest. */
 async function decode(bytes, type) {
   if (isPng(bytes)) {
+    const head = new DataView(bytes.buffer, bytes.byteOffset);
+    measure({ width: head.getUint32(16), height: head.getUint32(20) }); // before unpacking anything
     const image = await readPng(bytes);
-    if (image) return image;
+    if (image) {
+      if (image.width * image.height > 16e6) canvas(image.width, image.height); // the lamp will need one of that size
+      return image;
+    }
   }
   const bitmap = await createImageBitmap(new Blob([bytes], { type }), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   const { width, height } = bitmap;
-  if (width * height > MOST) throw new Error('large');
-  const c = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
+  measure(bitmap);
+  const c = canvas(width, height);
   c.drawImage(bitmap, 0, 0);
   const { data } = c.getImageData(0, 0, width, height);
   let clear = false;
@@ -44,9 +68,7 @@ self.onmessage = async ({ data: { id, bytes, type } }) => {
   const say = (what, move = []) => self.postMessage({ id, ...what }, move);
   try {
     let image;
-    try { image = await decode(bytes, type); } catch (e) { throw new Error(e.message === 'large' ? 'large' : 'unreadable'); }
-    if (image.width * image.height > MOST) throw new Error('large');
-    if (image.width < 16 || image.height < 16) throw new Error('small');
+    try { image = await decode(bytes, type); } catch (e) { throw new Error(KNOWN.includes(e.message) ? e.message : 'unreadable'); }
     say({ image: { width: image.width, height: image.height, data: image.data.slice() } });
     const notes = await readNotes(bytes).catch(() => []);
     const start = performance.now(), { lines, ink } = inspect(image, { step: (name) => say({ step: name }) }), ms = performance.now() - start;
@@ -58,6 +80,6 @@ self.onmessage = async ({ data: { id, bytes, type } }) => {
     }
     say({ done: true });
   } catch (e) {
-    say({ error: ['large', 'small', 'unreadable'].includes(e.message) ? e.message : 'unknown', detail: String(e.stack || e) });
+    say({ error: KNOWN.includes(e.message) ? e.message : 'unknown', detail: String(e.stack || e) });
   }
 };
